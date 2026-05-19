@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@offerlead | Links</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/SRp3Z88Y/Offer_Lead_Brand_Copia_removebg_preview.png">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --surface: #1a1a1a;
+            --surface-hover: #252525;
+            --text: #f1f1f1;
+            --text-secondary: #b0b0b0;
+            --accent: #e05a2c;
+            --accent-glow: rgba(224, 90, 44, 0.3);
+            --border: #2a2a2a;
+            --modal-bg: #1c1c1c;
+            --radius: 18px;
+            --radius-sm: 12px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(224, 90, 44, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 100%, rgba(224, 90, 44, 0.04) 0%, transparent 60%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 40px 20px 30px;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Avatar */
+        .avatar-wrapper {
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 3px var(--border), 0 8px 32px var(--accent-glow);
+            user-select: none;
+            transition: transform var(--transition), box-shadow var(--transition);
+            object-fit: cover; /* Garante que a imagem se ajuste ao círculo */
+        }
+        .avatar:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 0 3px var(--border), 0 12px 40px rgba(224, 90, 44, 0.45);
+        }
+        .avatar-pulse {
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(224, 90, 44, 0.25);
+            animation: pulse-ring 2.5s ease-out infinite;
+            pointer-events: none;
+        }
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1.25);
+                opacity: 0;
+            }
+        }
+
+        /* Username & Bio */
+        .username {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-top: 6px;
+            letter-spacing: -0.3px;
+        }
+        .bio {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            margin-bottom: 22px;
+            text-align: center;
+            max-width: 320px;
+            font-weight: 400;
+        }
+        .bio .highlight {
+            color: #f07b4e;
+            font-weight: 600;
+        }
+
+        /* Links */
+        .links-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .link-card {
+            display: block;
+            text-decoration: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(224, 90, 44, 0.06) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity var(--transition);
+            pointer-events: none;
+            border-radius: var(--radius);
+        }
+        .link-card:hover {
+            border-color: #e05a2c55;
+            background: var(--surface-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(224, 90, 44, 0.15);
+        }
+        .link-card:hover::before {
+            opacity: 1;
+        }
+        .link-card:active {
+            transform: scale(0.985);
+            transition: transform 0.1s ease;
+        }
+
+        .link-card .link-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(224, 90, 44, 0.15);
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+        .link-card .link-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: #f07b4e;
+            fill: none;
+            stroke-width: 2;
+        }
+        .link-card .link-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+        .link-card .link-desc {
+            font-size: 0.82rem;
+            color: #9a9a9a;
+            margin-top: 5px;
+            line-height: 1.45;
+            font-weight: 400;
+        }
+        .link-card .link-arrow {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.35;
+            transition: opacity var(--transition), transform var(--transition);
+            font-size: 1.2rem;
+            color: #f07b4e;
+        }
+        .link-card:hover .link-arrow {
+            opacity: 0.8;
+            transform: translateY(-50%) translateX(3px);
+        }
+
+        /* Footer */
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #777;
+        }
+        .footer-links button {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: transparent;
+            transition: color var(--transition), text-decoration-color var(--transition);
+            font-family: inherit;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .footer-links button:hover {
+            color: #f07b4e;
+            text-decoration-color: #f07b4e55;
+        }
+        .footer-brand {
+            margin-top: 18px;
+            font-size: 0.7rem;
+            color: #555;
+            letter-spacing: 0.3px;
+        }
+        .footer-brand span {
+            color: #f07b4e;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--modal-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 550px;
+            max-height: 75vh;
+            overflow-y: auto;
+            padding: 28px 24px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            animation: modalIn 0.35s ease-out;
+        }
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: #ccc;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            z-index: 5;
+            margin-bottom: -20px;
+        }
+        .modal-close:hover {
+            background: #2a2a2a;
+            color: #fff;
+            border-color: #555;
+        }
+        .modal h2 {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            color: #fff;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+            clear: both;
+        }
+        .modal h3 {
+            font-size: 1rem;
+            margin: 18px 0 8px;
+            color: #f07b4e;
+            font-weight: 600;
+        }
+        .modal p,
+        .modal li {
+            font-size: 0.85rem;
+            color: #bbb;
+            line-height: 1.65;
+            margin-bottom: 10px;
+        }
+        .modal ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        .modal li {
+            margin-bottom: 6px;
+        }
+        .modal strong {
+            color: #ddd;
+        }
+        .modal a {
+            color: #f07b4e;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .modal hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 20px 0;
+        }
+
+        /* Scrollbar modal */
+        .modal::-webkit-scrollbar {
+            width: 5px;
+        }
+        .modal::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .modal::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 400px) {
+            .link-card {
+                padding: 15px 16px;
+            }
+            .link-card .link-arrow {
+                right: 12px;
+            }
+            .avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 36px;
+            }
+            .username {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="avatar-wrapper">
+            <img src="https://i.postimg.cc/bNRcB6mX/Offer_Lead_Brand.png" alt="OfferLead Logo" class="avatar">
+            <div class="avatar-pulse"></div>
+        </div>
+
+        <div class="username">@offerlead</div>
+        <p class="bio">
+            <span class="highlight">Sua Máquina de Vendas</span> no ar em até 24h.<br>Resultados reais, sem enrolação.
+        </p>
+
+        <div class="links-list">
+            <a href="https://www.offerlead.site/" target="_blank" rel="noopener noreferrer" class="link-card">
+                <div class="link-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <div class="link-title">Sua Máquina de Vendas no Ar em Até 24 Horas</div>
+                <div class="link-desc">Oferta Lead — Plataforma completa de geração de leads.</div>
+                <span class="link-arrow">→</span>
+            </a>
+
+            <a href="https://googleads.offerlead.site/" target="_blank" rel="noopener noreferrer" class="link-card">
+                <div class="link-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                    </svg>
+                </div>
+                <div class="link-title">Pare de Desperdiçar Dinheiro com Anúncios</div>
+                <div class="link-desc">Google Ads que geram CLIENTES prontos para falar com você.</div>
+                <span class="link-arrow">→</span>
+            </a>
+
+            <a href="https://campanhaexpress.offerlead.site/" target="_blank" rel="noopener noreferrer" class="link-card">
+                <div class="link-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                </div>
+                <div class="link-title">Campanha Express — Apenas R$ 37</div>
+                <div class="link-desc">Pare de rasgar dinheiro: sua campanha pronta no Google Ads.</div>
+                <span class="link-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="footer-links">
+            <button onclick="openModal('privacy')">Política de Privacidade</button>
+            <span style="color:#444;">|</span>
+            <button onclick="openModal('terms')">Termos de Uso</button>
+        </div>
+        <div class="footer-brand">
+            Feito com <span>♥</span> por <span>OfferLead</span>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+        <div class="modal" id="modalContent" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" onclick="closeModal()" aria-label="Fechar modal">✕</button>
+            <div id="modalInner"></div>
+        </div>
+    </div>
+
+    <script>
+        // Conteúdo real das políticas
+        const privacyContent = `
+            <h2 id="modalTitle">Política de Privacidade</h2>
+            <p><strong>Última atualização:</strong> 18 de maio de 2026</p>
+            <p>
+                A <strong>OfferLead</strong> ("nós", "nosso") está comprometida com a proteção da sua privacidade.
+                Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos
+                as informações pessoais que você nos fornece ao utilizar nossos serviços, incluindo
+                os sites <em>offerlead.site</em>, <em>googleads.offerlead.site</em> e <em>campanhaexpress.offerlead.site</em>.
+            </p>
+
+            <h3>1. Informações que Coletamos</h3>
+            <p>Podemos coletar as seguintes categorias de informações:</p>
+            <ul>
+                <li><strong>Informações de contato:</strong> nome, endereço de e-mail, número de telefone e perfil do Instagram (@offerlead), quando você nos envia uma mensagem direta, preenche formulários ou interage com nossos anúncios.</li>
+                <li><strong>Dados de navegação:</strong> endereço IP, tipo de navegador, páginas visitadas, tempo de permanência, cliques e dados de geolocalização aproximada, coletados automaticamente por meio de cookies e tecnologias similares.</li>
+                <li><strong>Dados de campanha:</strong> informações relacionadas ao desempenho de campanhas de Google Ads que você opta por compartilhar conosco para fins de otimização.</li>
+            </ul>
+
+            <h3>2. Como Utilizamos suas Informações</h3>
+            <ul>
+                <li>Para fornecer, operar e manter nossos serviços de geração de leads e consultoria em Google Ads.</li>
+                <li>Para personalizar sua experiência e entregar conteúdo relevante.</li>
+                <li>Para comunicar-nos com você sobre sua conta, campanhas, atualizações e ofertas relacionadas.</li>
+                <li>Para fins de análise e melhoria contínua dos nossos serviços.</li>
+                <li>Para cumprir obrigações legais e regulatórias.</li>
+            </ul>
+
+            <h3>3. Compartilhamento de Dados</h3>
+            <p>
+                Não vendemos, alugamos ou comercializamos suas informações pessoais com terceiros
+                para fins de marketing. Podemos compartilhar dados com:
+            </p>
+            <ul>
+                <li><strong>Parceiros de serviço:</strong> ferramentas de análise (como Google Analytics), plataformas de e-mail marketing e serviços de hospedagem, estritamente para viabilizar nossos serviços.</li>
+                <li><strong>Autoridades legais:</strong> quando exigido por lei, ordem judicial ou para proteger nossos direitos.</li>
+            </ul>
+
+            <h3>4. Cookies e Tecnologias de Rastreamento</h3>
+            <p>
+                Utilizamos cookies essenciais e de desempenho para melhorar a navegação.
+                Você pode gerenciar suas preferências de cookies diretamente nas configurações do seu navegador.
+                Ao continuar navegando, você consente com o uso de cookies conforme esta política.
+            </p>
+
+            <h3>5. Seus Direitos (LGPD)</h3>
+            <p>
+                De acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você tem os seguintes direitos:
+            </p>
+            <ul>
+                <li>Confirmação da existência de tratamento de dados.</li>
+                <li>Acesso aos seus dados pessoais.</li>
+                <li>Correção de dados incompletos, inexatos ou desatualizados.</li>
+                <li>Solicitação de eliminação dos dados tratados com consentimento.</li>
+                <li>Revogação do consentimento a qualquer momento.</li>
+            </ul>
+            <p>
+                Para exercer seus direitos, entre em contato pelo Instagram
+                <a href="https://www.instagram.com/offerlead/" target="_blank" rel="noopener">@offerlead</a>
+                ou pelo e-mail <strong>privacidade@offerlead.site</strong>.
+            </p>
+
+            <h3>6. Segurança dos Dados</h3>
+            <p>
+                Adotamos medidas técnicas e organizacionais para proteger suas informações contra
+                acessos não autorizados, alteração, divulgação ou destruição. No entanto, nenhum
+                sistema é 100% seguro; recomendamos que você também adote boas práticas de segurança.
+            </p>
+
+            <h3>7. Alterações nesta Política</h3>
+            <p>
+                Reservamo-nos o direito de atualizar esta Política de Privacidade periodicamente.
+                Recomendamos a revisão regular. A data da última atualização estará sempre indicada no topo.
+            </p>
+
+            <h3>8. Contato</h3>
+            <p>
+                Dúvidas sobre esta política? Fale conosco pelo Instagram
+                <a href="https://www.instagram.com/offerlead/" target="_blank" rel="noopener">@offerlead</a>
+                ou envie um e-mail para <strong>contato@offerlead.site</strong>.
+            </p>
+        `;
+
+        const termsContent = `
+            <h2 id="modalTitle">Termos de Uso</h2>
+            <p><strong>Última atualização:</strong> 18 de maio de 2026</p>
+            <p>
+                Bem-vindo(a) aos serviços da <strong>OfferLead</strong>. Ao acessar ou utilizar qualquer
+                um dos nossos sites — <em>offerlead.site</em>, <em>googleads.offerlead.site</em>,
+                <em>campanhaexpress.offerlead.site</em> — ou contratar nossos serviços, você concorda
+                com os presentes Termos de Uso. Se não concordar, por favor, não utilize nossos serviços.
+            </p>
+
+            <h3>1. Descrição dos Serviços</h3>
+            <p>
+                A OfferLead oferece serviços de consultoria, gestão e otimização de campanhas de
+                Google Ads, criação de páginas de captura e geração de leads qualificados.
+                Os prazos de entrega e resultados podem variar conforme o plano contratado.
+            </p>
+
+            <h3>2. Cadastro e Elegibilidade</h3>
+            <p>
+                Para utilizar nossos serviços, você declara ser maior de 18 anos e ter capacidade
+                legal para contratar. As informações fornecidas devem ser verdadeiras e atualizadas.
+                Reservamo-nos o direito de recusar ou cancelar serviços a qualquer momento, a nosso
+                exclusivo critério, especialmente em caso de uso indevido ou fraudulento.
+            </p>
+
+            <h3>3. Preços e Pagamento</h3>
+            <p>
+                Os valores dos serviços estão descritos em cada página de oferta. O plano
+                <strong>"Campanha Express"</strong> possui o valor promocional de <strong>R$ 37</strong>
+                (trinta e sete reais), podendo ser alterado sem aviso prévio, respeitando as
+                condições vigentes no momento da contratação. O pagamento é processado por plataformas
+                seguras de terceiros; a OfferLead não armazena dados completos de cartão de crédito.
+            </p>
+
+            <h3>4. Política de Reembolso</h3>
+            <p>
+                Oferecemos garantia de satisfação. Caso não fique satisfeito com o serviço prestado,
+                você poderá solicitar o reembolso integral em até <strong>7 dias corridos</strong>
+                após a contratação, entrando em contato pelo Instagram @offerlead ou pelo e-mail
+                de suporte. Após esse prazo, o reembolso será analisado caso a caso.
+            </p>
+
+            <h3>5. Propriedade Intelectual</h3>
+            <p>
+                Todo o conteúdo dos sites — incluindo textos, imagens, logotipos, vídeos, scripts
+                e materiais de campanha — é de propriedade exclusiva da OfferLead ou licenciado
+                para nosso uso. É proibida a reprodução, distribuição ou uso comercial sem
+                autorização expressa por escrito.
+            </p>
+
+            <h3>6. Limitação de Responsabilidade</h3>
+            <p>
+                A OfferLead se esforça para entregar os melhores resultados, mas não garante
+                resultados financeiros específicos, número exato de leads ou vendas, uma vez que
+                tais resultados dependem de fatores externos como mercado, concorrência e
+                comportamento do consumidor. Não nos responsabilizamos por eventuais suspensões
+                de contas de anúncios por violação de políticas do Google Ads quando o cliente
+                fornece materiais ou informações em desacordo com as diretrizes da plataforma.
+            </p>
+
+            <h3>7. Links para Terceiros</h3>
+            <p>
+                Nossos sites podem conter links para plataformas externas (como Google, Instagram,
+                ferramentas de pagamento). Não nos responsabilizamos pelo conteúdo, segurança ou
+                políticas de privacidade desses terceiros. Recomendamos a leitura dos termos de cada site.
+            </p>
+
+            <h3>8. Rescisão</h3>
+            <p>
+                Qualquer das partes poderá rescindir a relação contratual a qualquer momento,
+                mediante comunicação formal. Em caso de violação destes Termos, a OfferLead poderá
+                suspender ou encerrar imediatamente o acesso aos serviços, sem prejuízo de
+                medidas legais cabíveis.
+            </p>
+
+            <h3>9. Alterações nos Termos</h3>
+            <p>
+                Estes Termos de Uso podem ser atualizados periodicamente. A versão mais recente
+                estará sempre disponível em nossos sites. O uso continuado dos serviços após
+                alterações constitui aceitação tácita dos novos termos.
+            </p>
+
+            <h3>10. Legislação Aplicável e Foro</h3>
+            <p>
+                Estes Termos são regidos pelas leis da República Federativa do Brasil.
+                Fica eleito o foro da comarca da cidade de São Paulo/SP para dirimir
+                quaisquer controvérsias decorrentes destes Termos, com renúncia expressa
+                a qualquer outro, por mais privilegiado que seja.
+            </p>
+
+            <h3>11. Contato</h3>
+            <p>
+                Para esclarecimentos, entre em contato pelo Instagram
+                <a href="https://www.instagram.com/offerlead/" target="_blank" rel="noopener">@offerlead</a>
+                ou pelo e-mail <strong>termos@offerlead.site</strong>.
+            </p>
+        `;
+
+        function openModal(type) {
+            const overlay = document.getElementById('modalOverlay');
+            const inner = document.getElementById('modalInner');
+            if (type === 'privacy') {
+                inner.innerHTML = privacyContent;
+            } else if (type === 'terms') {
+                inner.innerHTML = termsContent;
+            }
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            // Scroll to top do modal
+            const modal = document.getElementById('modalContent');
+            if (modal) modal.scrollTop = 0;
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOutside(event) {
+            if (event.target === document.getElementById('modalOverlay')) {
+                closeModal();
+            }
+        }
+
+        // Fechar modal com tecla ESC
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const overlay = document.getElementById('modalOverlay');
+                if (overlay.classList.contains('active')) {
+                    closeModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
